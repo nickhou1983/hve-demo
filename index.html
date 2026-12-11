@@ -290,7 +290,45 @@ button:disabled { opacity: .43; cursor: default; }
     </div>
     <p class="guide-link"><a href="#slide-18">直达 HVE 与 RPI 导读：概念、流程和团队职责 →</a></p>
   </div>
-  <footer class="foot" data-page="01 / 20"><span>据微软原版整理 · 原版快照 2026-09-23 · 新版补充另标</span><span>左右方向键、空格或底部按钮翻页</span></footer>
+  <footer class="foot" data-page="01 / 22"><span>据微软原版整理 · 原版快照 2026-09-23 · 新版补充另标</span><span>左右方向键、空格或底部按钮翻页</span></footer>
+</section>
+
+<section class="slide" id="slide-rpi-overview">
+  <div class="page">
+    <div class="kicker">00 / RPI 入门 / 01 定义</div>
+    <h2>RPI 是什么？</h2>
+    <p class="lede">RPI 是 HVE Core 用于复杂代码变更的工作流：把查证据、定方案、改代码和验结果分开。</p>
+    <div class="four tight">
+      <article class="panel"><span class="label">01 / RESEARCH</span><h3>研究</h3><p>查清仓库惯例、依赖和风险。已有证据够用，就不重复研究。</p></article>
+      <article class="panel tone"><span class="label">02 / PLAN</span><h3>规划</h3><p>明确改动边界和先后顺序，把需求写成可核对的验收条件。</p></article>
+      <article class="panel"><span class="label">03 / IMPLEMENT</span><h3>实现</h3><p>按确认的范围改代码，记录实际变更和验证结果。</p></article>
+      <article class="panel tone"><span class="label">04 / REVIEW</span><h3>审查</h3><p>对照验收条件核对结果，再判断哪些改动可以简化。</p></article>
+    </div>
+    <div class="ribbon"><p><strong>跟进（Follow-up）：</strong>缺陷回实现，待定取舍回规划，证据缺口回研究；范围外的工作另开任务。不要求每次走完所有阶段。</p></div>
+  </div>
+  <footer class="foot" data-page="02 / 22"><a href="https://microsoft.github.io/hve-core/docs/rpi/">来源：RPI 官方概览</a></footer>
+</section>
+
+<section class="slide dark" id="slide-why-rpi">
+  <div class="page">
+    <div class="kicker">00 / RPI 入门 / 02 原因</div>
+    <h2>为什么需要 RPI？</h2>
+    <p class="lede">复杂变更中，代码能编译，不代表它遵守仓库约定、处理了依赖，或满足验收条件。</p>
+    <div class="split tight">
+      <article class="panel">
+        <span class="label">直接让 AI 写代码</span>
+        <h3>合理的猜测，也可能是错的</h3>
+        <p>给 Terraform 模块加变量时，AI 可能选一个看似合理的名字 <code>prefix</code>。语法没错，却可能和仓库惯例冲突，等到集成时才被发现。</p>
+      </article>
+      <article class="panel">
+        <span class="label">把研究和实现分开</span>
+        <h3>先核实，再动手</h3>
+        <p>先查哪些模块用 <code>resource_prefix</code>，哪些沿用 <code>prefix</code>；再把命名规则和例外写进计划，改完逐一核对。</p>
+      </article>
+    </div>
+    <div class="ribbon"><p><strong>把证据、决定和验证结果写下来，</strong>下次换会话或换人也能接着做。改动清晰、范围很小、验证充分时，直接改就好。</p></div>
+  </div>
+  <footer class="foot" data-page="03 / 22"><a href="https://microsoft.github.io/hve-core/docs/rpi/why-rpi/">来源：微软 HVE Core · Why the RPI Workflow Works</a></footer>
 </section>
 
 <section class="slide" id="slide-2">
@@ -304,7 +342,7 @@ button:disabled { opacity: .43; cursor: default; }
     </div>
     <div class="ribbon"><p><strong>不要从数字跳到结论。</strong>窗口不是召回率，更不是 Copilot 客户端的有效输入上限；这两项历史数据不构成模型对比基准。</p></div>
   </div>
-  <footer class="foot" data-page="02 / 20"><span>原版模型数字：2026-09-23 快照，以 token 为单位</span><a href="https://microsoft.github.io/hve-core/slides/rpi-with-hve.html">微软原版</a></footer>
+  <footer class="foot" data-page="04 / 22"><span>原版模型数字：2026-09-23 快照，以 token 为单位</span><a href="https://microsoft.github.io/hve-core/slides/rpi-with-hve.html">微软原版</a></footer>
 </section>
 
 <section class="slide" id="slide-3">
@@ -320,7 +358,7 @@ button:disabled { opacity: .43; cursor: default; }
     </div>
     <div class="ribbon"><p>有用的问题不是「模型记得多少」，而是「它下一步作判断所需的证据和约束，是否确实在输入里？」</p></div>
   </div>
-  <footer class="foot" data-page="03 / 20"><span>输入构成是可能项，不是所有内容都会原样进入模型</span></footer>
+  <footer class="foot" data-page="05 / 22"><span>输入构成是可能项，不是所有内容都会原样进入模型</span></footer>
 </section>
 
 <section class="slide" id="slide-4">
@@ -339,7 +377,7 @@ button:disabled { opacity: .43; cursor: default; }
     </div>
     <p class="small muted" style="margin-top: 21px">原版引用的研究发现：更长输入、无关干扰以及事实所在位置，都可能影响结果；效应因模型和任务而异。条形图不是实测比例，也不是对前页两款模型的评测。</p>
   </div>
-  <footer class="foot" data-page="04 / 20"><span><a href="https://www.trychroma.com/research/context-rot">Chroma（2025）</a> · <a href="https://arxiv.org/abs/2302.00093">Shi 等（2023）</a> · <a href="https://arxiv.org/abs/2307.03172">Liu 等（2023）</a></span></footer>
+  <footer class="foot" data-page="06 / 22"><span><a href="https://www.trychroma.com/research/context-rot">Chroma（2025）</a> · <a href="https://arxiv.org/abs/2302.00093">Shi 等（2023）</a> · <a href="https://arxiv.org/abs/2307.03172">Liu 等（2023）</a></span></footer>
 </section>
 
 <section class="slide" id="slide-5">
@@ -362,7 +400,7 @@ read_file: modules/legacy-table/main.tf
     <div class="ribbon"><p>工具提示本身就是证据。<strong>搜索命中数、返回数和被检查的模块数，不能互相代替。</strong></p></div>
     <p class="small muted" style="margin-top: 22px">虚构仓库。100 条默认显示、200 条上限及 2,000 行行为对应原版引用的 VS Code 1.139.0 与其配置；不要套用为其他工具或版本的固定限制。</p>
   </div>
-  <footer class="foot" data-page="05 / 20"><span>VS Code 1.139.0 · 重构输出，不是真实运行日志</span></footer>
+  <footer class="foot" data-page="07 / 22"><span>VS Code 1.139.0 · 重构输出，不是真实运行日志</span></footer>
 </section>
 
 <section class="slide dark" id="slide-6">
@@ -384,7 +422,7 @@ read_file: modules/legacy-table/main.tf
       </div>
     </div>
   </div>
-  <footer class="foot" data-page="06 / 20"><span>脚本演示 · 虚构仓库 · 非真实 Agent 会话或基准</span></footer>
+  <footer class="foot" data-page="08 / 22"><span>脚本演示 · 虚构仓库 · 非真实 Agent 会话或基准</span></footer>
 </section>
 
 <section class="slide dark" id="slide-7">
@@ -403,7 +441,7 @@ read_file: modules/legacy-table/main.tf
       <article class="panel"><h3>怎样继续</h3><p>先保存关键证据和决定，再引用任务 ID、计划路径及 <code>P01-T01</code> 等标识。<code>/compact</code> 是摘要，不是完整记录。</p></article>
     </div>
   </div>
-  <footer class="foot" data-page="07 / 20"><span>示例使用短文件名；实际通常是 .copilot-tracking/ 下按日期和任务命名的文件</span></footer>
+  <footer class="foot" data-page="09 / 22"><span>示例使用短文件名；实际通常是 .copilot-tracking/ 下按日期和任务命名的文件</span></footer>
 </section>
 
 <section class="slide" id="slide-8">
@@ -422,7 +460,7 @@ read_file: modules/legacy-table/main.tf
     </table>
     <div class="ribbon"><p><strong>不是固定流水线：</strong>研究充分就复用；子 Agent 可选，主 Agent 负责验证建议。新版另有减法审查 <code>/rpi-refine</code>（见第 12 页）。</p></div>
   </div>
-  <footer class="foot" data-page="08 / 20"><span>命令使用短名称；安装方式可能使宿主显示插件前缀</span><a href="https://microsoft.github.io/hve-core/docs/rpi/">当前 RPI 概览</a></footer>
+  <footer class="foot" data-page="10 / 22"><span>命令使用短名称；安装方式可能使宿主显示插件前缀</span><a href="https://microsoft.github.io/hve-core/docs/rpi/">当前 RPI 概览</a></footer>
 </section>
 
 <section class="slide" id="slide-9">
@@ -443,7 +481,7 @@ read_file: modules/legacy-table/main.tf
     </div>
     <div class="ribbon"><p><code>C#</code> 标识代码库证据，<code>W#</code> 标识外部证据。例外是发现；「只查了声明」是覆盖限制，两者都要保留。</p></div>
   </div>
-  <footer class="foot" data-page="09 / 20"><span>研究的结束条件：下一阶段知道有何证据、还有什么缺口</span></footer>
+  <footer class="foot" data-page="11 / 22"><span>研究的结束条件：下一阶段知道有何证据、还有什么缺口</span></footer>
 </section>
 
 <section class="slide" id="slide-10">
@@ -465,7 +503,7 @@ FR-003：保留两个旧模块的命名（D1）
     </div>
     <div class="ribbon"><p>把要求和来源放在同一任务下。下一位实施者不用重走调查，也能查到为什么这条规则适用。</p></div>
   </div>
-  <footer class="foot" data-page="10 / 20"><span>稳定标识：Pxx 是阶段，Pxx-Txx 是任务</span></footer>
+  <footer class="foot" data-page="12 / 22"><span>稳定标识：Pxx 是阶段，Pxx-Txx 是任务</span></footer>
 </section>
 
 <section class="slide" id="slide-11">
@@ -480,7 +518,7 @@ terraform test：通过
     </div>
     <div class="ribbon"><p>更有用的变更记录会列明模块、输入、通过或失败，以及跳过或无法运行的验证与原因。</p></div>
   </div>
-  <footer class="foot" data-page="11 / 20"><span>实施记录服务于下一步验收，不只用来证明做过工作</span></footer>
+  <footer class="foot" data-page="13 / 22"><span>实施记录服务于下一步验收，不只用来证明做过工作</span></footer>
 </section>
 
 <section class="slide" id="slide-12">
@@ -498,7 +536,7 @@ terraform test：通过
     </div>
     <div class="ribbon"><p>案例结论：审查状态 <strong>Complete</strong>，结果 <strong>Defects found</strong>。照常汇报，不把二者合并成「通过」。</p></div>
   </div>
-  <footer class="foot" data-page="12 / 20"><span>RPI 审查不是团队 PR 审批、CI 或发布授权的替代品</span><a href="https://microsoft.github.io/hve-core/docs/rpi/using-together/">当前官方流程</a></footer>
+  <footer class="foot" data-page="14 / 22"><span>RPI 审查不是团队 PR 审批、CI 或发布授权的替代品</span><a href="https://microsoft.github.io/hve-core/docs/rpi/using-together/">当前官方流程</a></footer>
 </section>
 
 <section class="slide" id="slide-13">
@@ -513,7 +551,7 @@ terraform test：通过
     </div>
     <div class="ribbon"><p>所有参与方式都保留必需的人工审查和安全确认。自动推进不会替代执行破坏性或对外可见操作所需的确认。</p></div>
   </div>
-  <footer class="foot" data-page="13 / 20"><span>参与方式已在请求中明确时，RPI Agent 无需重复询问</span></footer>
+  <footer class="foot" data-page="15 / 22"><span>参与方式已在请求中明确时，RPI Agent 无需重复询问</span></footer>
 </section>
 
 <section class="slide dark" id="slide-14">
@@ -533,7 +571,7 @@ terraform test：通过
       </div>
     </div>
   </div>
-  <footer class="foot" data-page="14 / 20"><span>脚本演示 · 数字、模块名和异常来自原版示例，不是实际评测结果</span></footer>
+  <footer class="foot" data-page="16 / 22"><span>脚本演示 · 数字、模块名和异常来自原版示例，不是实际评测结果</span></footer>
 </section>
 
 <section class="slide" id="slide-15">
@@ -546,7 +584,7 @@ terraform test：通过
     </div>
     <div class="ribbon"><p>流程会占用时间，写下来的要求也可能是错的。人的价值在于核实假设、决定取舍、判断验证是否真的覆盖要求。</p></div>
   </div>
-  <footer class="foot" data-page="15 / 20"><span>选择够用的最小流程，而不是给每次修改增加固定流程</span></footer>
+  <footer class="foot" data-page="17 / 22"><span>选择够用的最小流程，而不是给每次修改增加固定流程</span></footer>
 </section>
 
 <section class="slide dark hero" id="slide-16">
@@ -560,7 +598,7 @@ terraform test：通过
     </div>
     <div class="ribbon"><p>用这套方法要回答的不是「AI 写得有多快」，而是「别人能否接着做，并说明为什么能验收」。</p></div>
   </div>
-  <footer class="foot" data-page="16 / 20"><span>可把案例 B 的任务定义和审查结论作为团队讨论题</span></footer>
+  <footer class="foot" data-page="18 / 22"><span>可把案例 B 的任务定义和审查结论作为团队讨论题</span></footer>
 </section>
 
 <section class="slide dark" id="slide-18">
@@ -575,7 +613,7 @@ terraform test：通过
     </div>
     <div class="ribbon"><p>任务入口先交代<strong>目标、非目标、已有资料和验收标准</strong>。清晰、孤立且验证充分的小改动，可以直接修改。</p></div>
   </div>
-  <footer class="foot" data-page="17 / 20"><a href="https://microsoft.github.io/hve-core/docs/rpi/">来源：RPI 官方概览</a><a href="#slide-8">查看阶段入口与读写工件</a></footer>
+  <footer class="foot" data-page="19 / 22"><a href="https://microsoft.github.io/hve-core/docs/rpi/">来源：RPI 官方概览</a><a href="#slide-8">查看阶段入口与读写工件</a></footer>
 </section>
 
 <section class="slide" id="slide-19">
@@ -602,7 +640,7 @@ terraform test：通过
     </div>
     <div class="ribbon"><p>RPI 主要用于<strong>实现与审查</strong>，也可在发现阶段单独研究。问题尚未明朗时，Design Thinking 的发现和验证结果可作为工程输入。</p></div>
   </div>
-  <footer class="foot" data-page="18 / 20"><a href="https://microsoft.github.io/hve-core/docs/hve-guide/lifecycle/">来源：HVE 项目生命周期</a></footer>
+  <footer class="foot" data-page="20 / 22"><a href="https://microsoft.github.io/hve-core/docs/hve-guide/lifecycle/">来源：HVE 项目生命周期</a></footer>
 </section>
 
 <section class="slide" id="slide-20">
@@ -621,7 +659,7 @@ terraform test：通过
     </table>
     <div class="ribbon"><p>角色指南是<strong>协作参考</strong>，不是强制审批矩阵。小团队里一人可以兼任多个角色。</p></div>
   </div>
-  <footer class="foot" data-page="19 / 20"><a href="https://microsoft.github.io/hve-core/docs/hve-guide/roles/">来源：HVE 角色指南</a></footer>
+  <footer class="foot" data-page="21 / 22"><a href="https://microsoft.github.io/hve-core/docs/hve-guide/roles/">来源：HVE 角色指南</a></footer>
 </section>
 
 <section class="slide" id="slide-21">
@@ -640,7 +678,7 @@ terraform test：通过
     </table>
     <div class="ribbon"><p><strong>AI 整理证据、执行步骤并提出建议；人负责需求取舍、风险接受和必要审批。</strong></p></div>
   </div>
-  <footer class="foot" data-page="20 / 20"><a href="https://microsoft.github.io/hve-core/docs/hve-guide/roles/">来源：HVE 角色指南</a><a href="#slide-1">回到封面</a></footer>
+  <footer class="foot" data-page="22 / 22"><a href="https://microsoft.github.io/hve-core/docs/hve-guide/roles/">来源：HVE 角色指南</a><a href="#slide-1">回到封面</a></footer>
 </section>
 
 </main>
