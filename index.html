@@ -263,10 +263,12 @@ button:disabled { opacity: .43; cursor: default; }
 .step .label { color: var(--acid); }
 
 /* === Navigation and editing chrome === */
-.deck-controls { bottom: max(8px, env(safe-area-inset-bottom, 8px)); display: flex; align-items: center; gap: 4px; border: 1px solid #759083; border-radius: 999px; padding: 3px; background: #10241ef5; color: var(--paper); box-shadow: 0 3px 14px #0005; white-space: nowrap; }
+.deck-controls { bottom: max(8px, env(safe-area-inset-bottom, 8px)); width: max-content; max-width: calc(100% - 16px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; border: 1px solid #759083; border-radius: 999px; padding: 3px; background: #10241ef5; color: var(--paper); box-shadow: 0 3px 14px #0005; white-space: nowrap; }
 .deck-controls button { border: 0; padding: 6px 11px; border-radius: 999px; background: transparent; color: inherit; min-height: 34px; font-size: 13px; }
 .deck-controls button:focus-visible, .deck-controls button:hover:not(:disabled) { background: #3a5549; }
 .deck-controls output { font: 700 12px/1 var(--mono); padding: 0 6px; }
+.fullscreen-status { flex: 0 0 100%; padding: 0 10px 4px; font-size: 12px; text-align: center; white-space: normal; }
+.fullscreen-status:empty { position: absolute; padding: 0; }
 .editing [contenteditable] { outline: 2px dashed #bb7833; outline-offset: 4px; cursor: text; }
 @media print {
   @page { size: 20in 11.25in; margin: 0; }
@@ -702,8 +704,10 @@ terraform test：通过
   <button type="button" id="previous" aria-label="上一页">← 上一页</button>
   <output id="page-count" aria-live="polite"></output>
   <button type="button" id="next" aria-label="下一页">下一页 →</button>
+  <button type="button" id="fullscreen">全屏播放</button>
   <button type="button" id="edit" aria-pressed="false" title="按 E 进入或退出编辑">编辑</button>
   <button type="button" id="save" hidden>保存副本</button>
+  <span class="fullscreen-status" role="status"></span>
 </nav>
 <script>
 /* === Deck navigation and scaled stage === */
@@ -714,21 +718,44 @@ class SlidePresentation {
     this.previous = document.getElementById('previous');
     this.next = document.getElementById('next');
     this.counter = document.getElementById('page-count');
+    this.fullscreen = document.getElementById('fullscreen');
+    this.fullscreenStatus = document.querySelector('.fullscreen-status');
     this.edit = document.getElementById('edit');
     this.save = document.getElementById('save');
     this.editing = false;
     this.wheelTime = 0;
     this.previous.addEventListener('click', () => this.go(this.index - 1));
     this.next.addEventListener('click', () => this.go(this.index + 1));
+    this.fullscreen.addEventListener('click', () => this.toggleFullscreen());
     this.edit.addEventListener('click', () => this.toggleEdit());
     this.save.addEventListener('click', () => this.saveCopy());
     window.addEventListener('resize', () => this.fit());
     window.addEventListener('hashchange', () => this.fromHash());
+    document.addEventListener('fullscreenchange', () => this.updateFullscreen());
     document.addEventListener('keydown', (event) => this.keydown(event));
     this.addGestures();
     this.stage.querySelectorAll('.demo').forEach((demo) => this.initDemo(demo));
-    this.fit();
+    this.updateFullscreen();
     this.fromHash();
+  }
+  updateFullscreen() {
+    this.fullscreen.textContent = document.fullscreenElement === document.documentElement ? '退出全屏' : '全屏播放';
+    this.fullscreenStatus.textContent = '';
+    this.fit();
+  }
+  async toggleFullscreen() {
+    this.fullscreenStatus.textContent = '';
+    if (!document.fullscreenEnabled) {
+      this.fullscreenStatus.textContent = '当前预览不支持全屏，请在浏览器中单独打开。';
+      return;
+    }
+    try {
+      if (document.fullscreenElement === document.documentElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch (error) {
+      this.fullscreenStatus.textContent = '浏览器未允许页面全屏，可从浏览器菜单进入全屏。';
+      console.warn('Fullscreen request failed:', error);
+    }
   }
   fit() {
     const {clientWidth: width, clientHeight: height} = this.stage.parentElement;
